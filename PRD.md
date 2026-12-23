@@ -1,6 +1,6 @@
 # PRD — Website Portofolio Personal
 
-- **Status:** Draft; menunggu sumber profil dan referensi desain
+- **Status:** Build-ready implementation contract; content review still required before publication
 - **Repo:** `ppai-id/revou-ai-prelecture-test2`
 - **Riset pendukung:** [`hasil-riset.md`](hasil-riset.md)
 
@@ -167,14 +167,39 @@ Sumber yang ditunggu:
 
 Untuk setiap klaim personal, simpan rujukan dan status (terverifikasi / perlu konfirmasi). Jangan menganggap LinkedIn sebagai izin untuk menyalin seluruh konten atau mengambil data yang tidak relevan. Konfirmasi teks, metrik, foto, hak publikasi, serta kontak kepada pemilik sebelum tayang.
 
-## 11. Keputusan terbuka
+## 11. Kontrak implementasi (disetujui)
 
-- Nama, profesi, positioning, audiens utama, dan bahasa konten.
-- Daftar proyek dan jumlah studi kasus yang pantas ditampilkan.
-- CTA utama dan metode kontak.
-- Apakah studi kasus perlu URL terpisah atau cukup dalam satu halaman.
-- Pilihan teknologi, hosting, analitik, formulir, dan domain.
-- Arah UI/design system setelah URL referensi diterima.
+### Sitemap dan route
+
+- `RTE-01`: Implementasikan route multipage `/`, `/about`, `/experience`, `/work`, `/contact`; setiap route dapat dibuka langsung dan melalui navigasi bersama.
+- `RTE-02`: Active navigation state, page title, heading utama unik, dan tautan lintas halaman sesuai copy di [`website-copy.md`](website-copy.md). Tidak ada route halaman studi kasus sampai konten terverifikasi tersedia.
+
+### Stack dan motion
+
+- Gunakan shadcn/ui dan Tailwind CSS v4, mengikuti setup/dependencies yang sudah ada di repo; jangan mengganti stack tanpa alasan teknis dan persetujuan.
+- Gunakan anime.js hanya untuk motion dekoratif/subtle. Hormati `prefers-reduced-motion`: pada reduce, animasi dinonaktifkan atau dipersingkat tanpa menyembunyikan konten maupun menghambat interaksi. Hindari animasi wajib untuk memahami konten.
+
+### Foto profil
+
+- Sumber yang disetujui: `/Users/user/Documents/ChatGPT/Materi AI/Hanif-PP-480p.png`; salin identik ke `public/images/hanif-profile.png`.
+- Gunakan gambar hanya pada konteks yang sesuai; alt informatif singkat menyebut Muhammad Hanifa K. bila foto informatif, atau alt kosong jika benar-benar dekoratif. Pastikan file berhasil dimuat, rasio tidak terdistorsi, dan dimensi/responsive sizing tidak menyebabkan layout shift besar.
+
+### Kriteria penerimaan terukur
+
+- **AC-ROUTE-01:** Lima route sitemap merespons langsung (HTTP 200 pada server preview/deployment) dan navigasi internal mengarah tepat; uji semua route melalui browser.
+- **AC-RESP-01:** Uji viewport 320, 375, 768, 1280 CSS px; tak ada overflow horizontal yang tidak perlu, konten/CTA tersedia, dan operasi tidak bergantung pada hover.
+- **AC-A11Y-01:** Target WCAG 2.2 AA: semua kontrol utama keyboard-operable, fokus terlihat, landmark/heading semantik, nama tautan jelas, kontras minimal 4.5:1 teks normal/3:1 teks besar. Jalankan pemeriksaan otomatis dan audit keyboard/manual; catat temuan, jangan klaim konformitas tanpa bukti.
+- **AC-MOTION-01:** Periksa mode normal dan `prefers-reduced-motion: reduce`; mode reduce tidak memutar motion dekoratif dan tidak menghilangkan informasi atau membatasi interaksi.
+- **AC-IMAGE-01:** `public/images/hanif-profile.png` ada, dapat dimuat pada Home, alt sesuai konteks, tidak pecah pada ukuran uji, dan tidak terdistorsi.
+- **AC-PRIV-01:** Email serta LinkedIn tampil sebagai opsi kontak yang disetujui; email `mailto:mhanifakh@gmail.com`, LinkedIn URL sesuai copy. Tanpa form/analytics/embed/cookie/storage/permintaan pihak ketiga kecuali disetujui dan didokumentasikan; verifikasi request jaringan.
+- **AC-COPY-01:** Jangan menerbitkan durasi pengalaman, tanggal/title bertentangan, placeholder, TODO, atau klaim/outcome tak terverifikasi. `/work` boleh menampilkan penjelasan netral bahwa materi belum tersedia, tetapi tak boleh render kartu proyek placeholder, nama klien/proyek, atau CTA studi kasus palsu.
+- **AC-SEO-01:** Tiap route punya title unik dan akurat, meta description sesuai isi, satu H1, canonical/metadata hanya jika konfigurasi hosting mendukung; robots/indexing tidak mempromosikan halaman TODO. Teks utama berupa HTML yang dapat dibaca crawler.
+- **AC-TEST-01:** Jalankan lint/typecheck/test yang tersedia di repo serta production build; seluruhnya harus exit 0. Tambahkan/verifikasi pemeriksaan route utama dan tautan jika harness proyek mendukung. Laporkan perintah dan hasil faktual; jangan mengklaim tes yang tidak dijalankan.
+
+### Keputusan tersisa (tidak memblokir build)
+
+- Konten bahasa final, tahun hak cipta, lokasi publik, detail pekerjaan bertanggal yang tumpang-tindih, dan project evidence tetap menunggu konfirmasi. Gunakan hanya copy aman yang tidak memuat klaim tersebut.
+- Hosting, domain, dan analitik tidak ditetapkan; jangan menambahkan layanan eksternal secara implisit.
 
 ## 12. Risiko dan mitigasi
 
